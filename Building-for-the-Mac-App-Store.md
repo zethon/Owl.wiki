@@ -1,3 +1,5 @@
+### Background
+
 For version 0.7.6, Owl was updated to use Qt 5.8.0, the latest non-beta version of Qt at the time of release.
 
 ### `QtWebEngine` and `QtWebEngineProcess`
