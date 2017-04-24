@@ -14,3 +14,8 @@ Originally we wanted to use Qt 5.8 for Owl's 0.7.6 release, however `QtWebEngine
 
 We were finally able to get `QtWebEngineProcess.app` to run correctly when we downgraded to Qt 5.6.2. However there were still some hurdles we had to jump in order to get this to work.
 
+### Build Process
+
+1. Run `macdeployqt` using the following command line:
+
+> macdeployqt Owl.app -appstore-compliant -qmldir=<path to QML source>
