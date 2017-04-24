@@ -24,4 +24,14 @@ We were finally able to get `QtWebEngineProcess.app` to run correctly when we do
 
 1. Sign each Qt*.framework. We have a list that we maintain of the Qt frameworks included in the bundle. Our build process goes through each `Owl.app/Contents/Framework` and signs the frameworks as follows:
 
-> codesign --deep --force --sign '3rd Party Mac Developer Application' --entitlements &lt;<path to entitlements file>&gt;
+> codesign --deep --force --sign '3rd Party Mac Developer Application' -i 'com.owlclient.full' --entitlements &lt;path to entitlements file&gt;
+
+To generate the entitlements file, we simply used the `Owl.entitlements` that we generated through Xcode.
+
+1. Tweak `pInfo.list` in the `QtWebEngineProcess.app` bundle. The key `CFBundleIdentifier` by default is set to `com.qt-project.Qt.QtWebEngineProcess` but since this is an executable it needs to match the same `CFBundleIdentifier` as the app, in this case `com.owclient.full`.
+
+1. Sign `QtWebEngineProcess.app` with the same command line as above.
+
+1. Sign the entire `Owl.app` bundle. This will overwrite several signatures but is required.
+
+Finally our build script then uses `productbuild` to build the .pkg file which then gets submitted to the App Store.
