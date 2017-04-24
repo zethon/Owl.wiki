@@ -1,6 +1,6 @@
 ## Background
 
-For version 0.7.6, Owl was updated to use Qt 5.6.2, the latest non-beta version of Qt at the time of release.
+For version 0.7.6, Owl was updated to use Qt 5.6.2. This document explains the build process we had to implement in order to have a successful build for the Mac App Store.
 
 ## `QtWebEngine` and `QtWebEngineProcess`
 
