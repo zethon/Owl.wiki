@@ -18,4 +18,10 @@ We were finally able to get `QtWebEngineProcess.app` to run correctly when we do
 
 1. Run `macdeployqt` using the following command line:
 
-> macdeployqt Owl.app -appstore-compliant -qmldir=<path to QML source>
+> macdeployqt Owl.app -appstore-compliant -qmldir=&lt;path to QML source&gt;
+
+1. Recursively delete all *.dSYM files. The `macdeployqt` tool will copy the debug symbols into the deployable bundle, so our build process steps through the bundle and deletes them.
+
+1. Sign each Qt*.framework. We have a list that we maintain of the Qt frameworks included in the bundle. Our build process goes through each `Owl.app/Contents/Framework` and signs the frameworks as follows:
+
+> codesign --deep --force --sign '3rd Party Mac Developer Application' --entitlements &lt;<path to entitlements file>&gt;
