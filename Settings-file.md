@@ -1,12 +1,8 @@
-## Introduction
-
-This is a brief explanation of the `settings.json` file and the settings it contains.
-
-## Location 
-
-`settings.json` is located in the user data directory. On Windows this is typically something like `c:\Users\Addy\Owl\Roaming\settings.json`. 
-
 ## Settings
+
+Settings are stored in JSON format. The `settings.json` file is located in the user data directory. On Windows this is typically something like `c:\Users\Addy\Owl\Roaming\settings.json`. on macOS it may look like `/Users/addy/Library/Application Support/lulzApps/Owl`. 
+
+## Reference
 
 #### `boardlist.background.color` (string) (hex-color)
 
@@ -47,6 +43,24 @@ The default value is `default`.
 #### `datetime.time.format` (string)
 
 The time format can be AM/PM format with or without the 'am' or 'pm' appended to the time, or it can be in 24 hour format. The default is the AM/PM format with the text.
+
+<hr/>
+
+#### `logs.file.enabled` (bool)
+
+Owl can generate logs to help with debugging problems. If `true` then log messages will be written to an `owl.log` file inside the directory defined by `logs.file.path`. If false, log messages will only be written to STDOUT. This is `false` by default.
+
+<hr/>
+
+#### `logs.file.path` (string)
+
+The location of the `owl.log' file when `logs.file.enabled` is true. This is empty by default.
+
+<hr/>
+
+#### `logs.level` (enum)
+
+The log level is the verbosity of the logging. For more information about logging levels see the [log4j documentation](https://logging.apache.org/log4j/1.2/apidocs/org/apache/log4j/Level.html). By default this is set to `Off`.
 
 <hr/>
 
