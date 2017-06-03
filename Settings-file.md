@@ -16,6 +16,15 @@ The background color of the board panel. This is `#444444` by default.
 
 #### `datetime.date.format` 
 
+The date format string. The three possible values are:
+
+* `long` - Dates will use the operating system's "long" name for months. For example, on an English operatng system this would display "Jaunary" for the month.
+
+* `short` - Same as above except the abbreiviated or "short" name for a month. Thus this would display "Jan" instead of January.
+
+* `textdate` - Similar to `short but includes a three letter abbreviation of the day.
+
+The default is `textdate`.
 <hr/>
 
 #### `datetime.date.pretty` (bool)
@@ -24,7 +33,7 @@ The background color of the board panel. This is `#444444` by default.
 
 <hr/>
 
-#### `datetime.format` (string)
+#### `datetime.format` (enum)
 
 Dates can be displayed in several formats. The two possible formats are:
 
@@ -35,21 +44,13 @@ The default value is `default`.
 
 <hr/>
 
-#### `datetime.time.format`
+#### `datetime.time.format` (string)
 
-The date format string. The three possible values are:
-
-* `long` - Dates will use the operating system's "long" name for months. For example, on an English operatng system this would display "Jaunary" for the month.
-
-* `short` - Same as above except the abbreiviated or "short" name for a month. Thus this would display "Jan" instead of January.
-
-* `textdate` - Similar to `short but includes a three letter abbreviation of the day.
-
-The default is `textdate`.
+The time format can be AM/PM format with or without the 'am' or 'pm' appended to the time, or it can be in 24 hour format. The default is the AM/PM format with the text.
 
 <hr/>
 
-#### `navigation.thread.newposts`
+#### `navigation.thread.newposts` (enum)
 
 When the user clicks on a thread that contains new posts, this setting will define where Owl scrolls when the thread is loaded. The possible three settings are:
 
@@ -61,7 +62,7 @@ The default value is `new`.
 
 <hr/>
 
-#### `navigation.thread.nonewposts`
+#### `navigation.thread.nonewposts` (enum)
 
 This defines where Owl scrolls when there are no unread posts in the thread. The two valid values are:
 
@@ -69,6 +70,24 @@ This defines where Owl scrolls when there are no unread posts in the thread. The
 * `last` - the last post in the thread
 
 The default value is `last`.
+<hr/>
+
+### Thread Panel Options
+
+<center><img src="images/threadpanel.png" /></center>
+
+#### `threadlist.avatars.visible` (bool)
+
+Controls the visibility of user avatars in the thread panel. Default is `true`.
+
+#### `threadlist.lastauthor.visible` (bool)
+
+Controls the visibility of the last author information. The default is `true`.
+
+#### `threadlist.previewtext.visible` (bool)
+
+Controls the visibility of the preview text. The default is `true`.
+
 <hr/>
 
 #### `version` (string) [readonly]
