@@ -54,7 +54,7 @@ Owl can generate logs to help with debugging problems. If `true` then log messag
 
 #### `logs.file.path` (string)
 
-The location of the `owl.log' file when `logs.file.enabled` is true. This is empty by default.
+The location of the `owl.log` file when `logs.file.enabled` is true. This is empty by default.
 
 <hr/>
 
